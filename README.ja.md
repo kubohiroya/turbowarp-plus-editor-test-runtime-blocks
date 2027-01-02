@@ -6,7 +6,7 @@
 
 最小 editor runtime（`@kubohiroya/turbowarp-plus-editor-test-runtime`）が読み込む、[TurboWarp Scratch Blocks](https://github.com/TurboWarp/scratch-blocks) のビルドです。TurboWarp Plus Editor が固定しているのと同じリビジョンなので、パッケージの試験でも Editor と同じようにブロックを描きます。
 
-ファイルは、そのリビジョンから手を加えずに写しています。このパッケージを分けたのは、runtime 自体を MPL-2.0 に保つためです。runtime はこれらのファイルを試験ページに配信しますが、含みも import もしません。
+上流の ESM 入口をそのままビルドし、media は変更せずに写しています。このパッケージを分けたのは、runtime 自体を MPL-2.0 に保つためです。runtime はこれらのファイルを試験ページに配信しますが、含みも import もしません。
 
 ## 中身
 
@@ -19,15 +19,17 @@
 
 ## ソース
 
-これらは、TurboWarp/scratch-blocks にコミットされている Closure Compiler のビルドです。対応するソースは、`package.json`（`devDependencies.scratch-blocks`）と `dist/source.json` のリビジョンの同リポジトリです。そこの `build.py` がこれらのファイルを作ります。
+対応するソースは、`package.json`（`devDependencies.scratch-blocks`）と `dist/source.json` のリビジョンの同リポジトリです。このパッケージの `scripts/build.mjs` が esbuild を使って上流の `vertical.js` を classic script にまとめます。
 
 ## 開発
 
-`npm test` でファイルを写し、すべてのスクリプトがあること、固定したリビジョンから来ていること、構文として読めることを確かめます。
+`npm test` でビルドし、すべてのスクリプトがあること、固定したリビジョンから来ていること、構文として読めることを確かめます。
 
 `npm run typecheck` は `tsc` を出力なしで実行し、`checkJs` で JavaScript を検査するとともに、`index.js` が `index.d.ts` と食い違っていないことを確かめます。
 
 Editor に追従するときは、Editor が固定する scratch-gui の lockfile にあるリビジョンに `package.json` を合わせ、版を上げます。
+
+`npm test` の後に `node scripts/check-source.mjs /path/to/scratch-gui/package-lock.json` で、Plus Editor の `site/source.json` が指定する GUI の固定と照合できます。固定を更新したら `test/files.test.js` の GUI リビジョンと期待値も更新します。
 
 npm への公開は `.github/workflows/release.yml` が行います。`v<版>` のタグを push したときに、npm の Trusted Publisher で公開します。
 

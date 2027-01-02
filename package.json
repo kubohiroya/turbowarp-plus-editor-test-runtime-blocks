@@ -1,6 +1,6 @@
 {
   "name": "@kubohiroya/turbowarp-plus-editor-test-runtime-blocks",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The TurboWarp Scratch Blocks build that the minimal TurboWarp Plus Editor runtime loads, at the revision the Editor pins",
   "type": "module",
   "license": "GPL-3.0-only",
@@ -30,7 +30,8 @@
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "scratch-blocks": "git+https://github.com/TurboWarp/scratch-blocks.git#4113c5348e6b4c76da9071a1800a62ab96ef793f",
+    "esbuild": "0.28.2",
+    "scratch-blocks": "git+https://github.com/TurboWarp/scratch-blocks.git#0fc17aa281e3dc22be8f436cd020db28b198a179",
     "typescript": "7.0.2"
   }
 }
